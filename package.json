@@ -1,0 +1,45 @@
+{
+  "name": "terra-nova",
+  "productName": "Terra Nova",
+  "version": "1.0.0",
+  "description": "Terra Nova : survie en monde ouvert 3D, pour Windows",
+  "author": "Yasser (YassuxIsCrafting)",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "three": "node -e \"require('fs').copyFileSync('node_modules/three/build/three.min.js','game/three.min.js')\"",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "three": "0.128.0"
+  },
+  "build": {
+    "appId": "com.yassux.terranova",
+    "productName": "Terra Nova",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "game/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "TerraNova-Setup-${version}.exe",
+      "shortcutName": "Terra Nova"
+    },
+    "asar": true
+  }
+}
